@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lead Follow-up CRM</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Lead Follow-up CRM</h1>
+    <p class="muted">Small-business lead intake &amp; follow-up scheduling. Demo data is sample data only.</p>
+    <div id="session" class="hidden">
+      <span id="whoami"></span>
+      <button id="logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="login-view" class="card">
+      <h2>Log in</h2>
+      <form id="login-form">
+        <label>Email <input id="login-email" type="email" required autocomplete="username" /></label>
+        <label>Password <input id="login-password" type="password" required autocomplete="current-password" /></label>
+        <button type="submit">Log in</button>
+        <p id="login-error" class="error" role="alert"></p>
+      </form>
+      <p class="muted">
+        Demo accounts (sample only):<br />
+        admin@demo.local / DemoAdmin123!<br />
+        member@demo.local / DemoMember123!
+      </p>
+    </section>
+
+    <section id="app-view" class="hidden">
+      <div class="card">
+        <h2>Leads</h2>
+        <div class="row">
+          <input id="search" type="search" placeholder="Search name, business, interest…" />
+          <select id="status-filter">
+            <option value="">All statuses</option>
+            <option>new</option><option>contacted</option><option>qualified</option>
+            <option>proposal</option><option>won</option><option>lost</option>
+          </select>
+          <label class="inline"><input id="due-only" type="checkbox" /> Due follow-ups only</label>
+          <button id="refresh" type="button">Refresh</button>
+        </div>
+        <p id="stats" class="muted"></p>
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Business</th><th>Interest</th><th>Status</th><th>Next follow-up</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="leads-body"></tbody>
+        </table>
+        <p id="leads-empty" class="muted hidden">No leads match.</p>
+      </div>
+
+      <div class="card">
+        <h2>Add a lead</h2>
+        <form id="create-form">
+          <label>Name <input id="lead-name" required minlength="2" maxlength="80" /></label>
+          <label>Business <input id="lead-business" maxlength="120" /></label>
+          <label>Email <input id="lead-email" type="email" /></label>
+          <label>Phone <input id="lead-phone" /></label>
+          <label>Interest <input id="lead-interest" maxlength="200" placeholder="e.g. Online ordering page" /></label>
+          <label>Source
+            <select id="lead-source">
+              <option>website</option><option>referral</option><option>walk-in</option>
+              <option>phone</option><option>social</option><option selected>other</option>
+            </select>
+          </label>
+          <button type="submit">Create lead</button>
+          <p id="create-error" class="error" role="alert"></p>
+        </form>
+      </div>
+
+      <div id="template-card" class="card hidden">
+        <h2>Message template <span class="muted">(generated text only — nothing is sent)</span></h2>
+        <pre id="template-body"></pre>
+        <button id="template-close" type="button">Close</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
